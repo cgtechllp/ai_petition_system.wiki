@@ -6,11 +6,7 @@ This section explains the **Component (Logical) Architecture** of the **Automate
 The architecture is divided into five major logical areas.
 
 ---
-![Component Architecture]
-<img width="5854" height="2440" alt="Architecture" src="https://github.com/user-attachments/assets/655bb33f-55c8-403c-818c-bbee3379f6f4" />
 
-
----
 
 ## 1. Ingestion & Understanding
 Responsible for **accepting petitions** and converting them into structured information.
@@ -83,4 +79,77 @@ Connects with external systems and ensures final filing.
 - **Workflow, Audit & Compliance** → Manages deadlines, access, and audit logs.  
 - **Integration & Delivery** → Ensures smooth connection with external systems and court e-filing.  
 
+
+```mermaid
+flowchart TB
+  %% ========== Subsystems ==========
+  subgraph Ingestion_Understanding["Ingestion and Understanding"]
+    IN[Document Ingestion Service]
+    OCR[OCR Engine]
+    PARSER[Layout Parser]
+    NER[Entity Extractor]
+  end
+
+  subgraph Knowledge_Retrieval["Knowledge and Retrieval"]
+    CMS[CMS Connector]
+    DEPT[Dept Records Connector]
+    LAW[Legal DB Connector]
+    VS[Vector Store]
+    RAG[RAG Orchestrator]
+  end
+
+  subgraph Drafting_Review["Drafting and Review"]
+    TPL[Template Library]
+    TEngine[Template Engine]
+    ArgGen[Argument Suggestion]
+    LLMGW[LLM Gateway]
+    DraftComp[Draft Composer]
+    Editor[Collaborative Editor]
+    VC[Version Control]
+  end
+
+  subgraph Workflow_Audit["Workflow and Audit"]
+    WF[Workflow Orchestrator]
+    Deadlines[Deadline Service]
+    RBAC[Access Control]
+    Audit[Audit Log]
+    Vault[Secrets Vault]
+  end
+
+  subgraph Integration_Delivery["Integration and Delivery"]
+    CMSA[CMS Adapter]
+    EFILE[E-Filing Adapter]
+    Notify[Notification Service]
+  end
+
+  subgraph DataStores["Data Stores"]
+    DocDB[Document Store]
+    OpsDB[Operational DB]
+    PrecDB[Precedent Library]
+    LogDB[Logs and Metrics]
+  end
+
+  %% ========== Actors ==========
+  Lawyer --> IN
+  Approver --> Editor
+
+  %% ========== Flows ==========
+  IN --> OCR --> PARSER --> NER --> RAG
+  RAG --> VS
+  RAG --> CMS
+  RAG --> DEPT
+  RAG --> LAW
+  RAG --> ArgGen
+  DraftComp --> TEngine --> TPL
+  DraftComp --> ArgGen
+  DraftComp --> LLMGW
+  DraftComp --> VC --> Editor
+  VC --> DocDB
+  IN --> DocDB
+  WF --> Deadlines
+  WF --> Notify
+  WF --> EFILE
+  WF --> CMSA
+  WF --> OpsDB
+  Audit --> LogDB
 
