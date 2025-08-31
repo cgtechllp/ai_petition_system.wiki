@@ -6,7 +6,7 @@ This section explains the **Component (Logical) Architecture** of the **Automate
 The architecture is divided into five major logical areas.
 
 ---
-
+![Component Architecture]
 <img width="5854" height="2440" alt="Architecture" src="https://github.com/user-attachments/assets/655bb33f-55c8-403c-818c-bbee3379f6f4" />
 
 
