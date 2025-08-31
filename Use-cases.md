@@ -34,3 +34,8 @@ sequenceDiagram
   LLMGW -->> Draft: Suggested arguments
   Draft ->> DocDB: Store Draft v1
   Draft -->> Lawyer: Provide draft link
+```
+
+1. Petition goes Ingestion → Processing → Knowledge Retrieval → Draft Generation → Review → Filing.
+2. Each stage has automation, but also checkpoints for human review (lawyers/approvers).
+
